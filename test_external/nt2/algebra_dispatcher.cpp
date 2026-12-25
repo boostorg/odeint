@@ -9,7 +9,7 @@
 #define BOOST_TEST_MODULE odeint_nt2_algebra_dispatcher
 
 #include <boost/test/included/unit_test.hpp>
-#include <boost/test/floating_point_comparison.hpp>
+#include <boost/test/tools/floating_point_comparison.hpp>
 #include <boost/numeric/odeint/external/nt2/nt2_algebra_dispatcher.hpp>
 #include <boost/numeric/odeint/algebra/default_operations.hpp>
 #include <boost/mpl/list.hpp>
