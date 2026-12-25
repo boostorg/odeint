@@ -19,7 +19,7 @@
 #define BOOST_TEST_MODULE odeint_nt2_copy
 
 #include <boost/test/included/unit_test.hpp>
-#include <boost/test/floating_point_comparison.hpp>
+#include <boost/test/tools/floating_point_comparison.hpp>
 #include <boost/numeric/odeint/external/nt2/nt2_norm_inf.hpp>
 
 #include <boost/mpl/list.hpp>
