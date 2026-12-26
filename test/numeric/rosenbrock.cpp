@@ -86,4 +86,23 @@ BOOST_AUTO_TEST_CASE( rosenbrock4_numeric_test )
     }
 }
 
+BOOST_AUTO_TEST_CASE( rosenbrock4_time_dependent_test )
+{
+    // x' = t has a nonzero partial time derivative and the exact solution x = t^2 / 2.
+    const auto rhs = []( const state_type & , state_type &dxdt , value_type t )
+    {
+        dxdt( 0 ) = t;
+    };
+    const auto jacobian = []( const state_type & , matrix_type &jac , value_type , state_type &dfdt )
+    {
+        jac( 0 , 0 ) = 0.0;
+        dfdt( 0 ) = 1.0;
+    };
+
+    rosenbrock4< value_type > stepper;
+    state_type x( 1 , 0.0 );
+    stepper.do_step( std::make_pair( rhs , jacobian ) , x , 0.0 , 1.0 );
+    BOOST_CHECK_SMALL( std::abs( x( 0 ) - 0.5 ) , 1.0e-12 );
+}
+
 BOOST_AUTO_TEST_SUITE_END()
